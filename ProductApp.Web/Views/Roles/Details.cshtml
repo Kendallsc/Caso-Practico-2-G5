@@ -1,0 +1,18 @@
+@model RoleDto
+
+@{
+    ViewData["Title"] = "Detalle de rol";
+}
+
+<h1 class="h3">Detalle de rol</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RoleId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RoleName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleName)</dd>
+</dl>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.RoleId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
+</div>

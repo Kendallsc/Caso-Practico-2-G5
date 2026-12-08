@@ -1,0 +1,21 @@
+@model ComponentDto
+
+@{
+    ViewData["Title"] = "Eliminar componente";
+}
+
+<h1 class="h3">Eliminar componente</h1>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Content)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Content)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" class="d-flex gap-2">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

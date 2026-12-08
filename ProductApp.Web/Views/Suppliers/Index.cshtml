@@ -1,0 +1,55 @@
+@model IEnumerable<SupplierDto>
+
+@{
+    ViewData["Title"] = "Proveedores";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Proveedores</h1>
+    <div class="d-flex gap-2">
+        <input type="search" class="form-control table-filter" data-target="#tbl-suppliers" placeholder="Buscar..." />
+        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo proveedor</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay registros.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table id="tbl-suppliers" class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.SupplierId)</th>
+                    <th>@Html.DisplayNameFor(model => model.SupplierName)</th>
+                    <th>@Html.DisplayNameFor(model => model.ContactName)</th>
+                    <th>@Html.DisplayNameFor(model => model.Phone)</th>
+                    <th>@Html.DisplayNameFor(model => model.City)</th>
+                    <th>@Html.DisplayNameFor(model => model.Country)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.SupplierId)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SupplierName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+                        <td>@Html.DisplayFor(modelItem => item.City)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Country)</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.SupplierId" class="btn btn-sm btn-outline-info">Ver</a>
+                            <a asp-action="Edit" asp-route-id="@item.SupplierId" class="btn btn-sm btn-outline-secondary">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.SupplierId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">Total: @Model.Count() registro(s)</p>
+}

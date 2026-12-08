@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Capa Business: reglas de negocio y mapeo Entidad <-> DTO. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProductApp.DTO\ProductApp.DTO.csproj" />
+    <ProjectReference Include="..\ProductApp.Repository\ProductApp.Repository.csproj" />
+  </ItemGroup>
+
+</Project>

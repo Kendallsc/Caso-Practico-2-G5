@@ -1,0 +1,20 @@
+@model ComponentDto
+
+@{
+    ViewData["Title"] = "Detalle de componente";
+}
+
+<h1 class="h3">Detalle de componente</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Content)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Content)</dd>
+</dl>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
+</div>

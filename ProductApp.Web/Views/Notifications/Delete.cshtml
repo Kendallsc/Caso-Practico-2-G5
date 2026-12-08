@@ -1,0 +1,25 @@
+@model NotificationDto
+
+@{
+    ViewData["Title"] = "Eliminar notificación";
+}
+
+<h1 class="h3">Eliminar notificación</h1>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UserId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.UserId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Message)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Message)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsRead)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.IsRead)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" class="d-flex gap-2">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

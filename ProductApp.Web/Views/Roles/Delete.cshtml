@@ -1,0 +1,19 @@
+@model RoleDto
+
+@{
+    ViewData["Title"] = "Eliminar rol";
+}
+
+<h1 class="h3">Eliminar rol</h1>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RoleId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RoleName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleName)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.RoleId" class="d-flex gap-2">
+    <input type="hidden" asp-for="RoleId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

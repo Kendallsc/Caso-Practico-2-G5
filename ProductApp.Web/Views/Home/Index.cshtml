@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Inicio";
+    var modules = new[]
+    {
+        (Title: "Productos", Controller: "Products", Desc: "Catálogo con categoría, proveedor e inventario."),
+        (Title: "Categorías", Controller: "Categories", Desc: "Clasificación de productos."),
+        (Title: "Proveedores", Controller: "Suppliers", Desc: "Empresas y contactos."),
+        (Title: "Inventario", Controller: "Inventory", Desc: "Precios y unidades en stock."),
+        (Title: "Componentes", Controller: "Components", Desc: "Componentes de la aplicación."),
+        (Title: "Tareas", Controller: "Tasks", Desc: "Pendientes, en progreso y completadas."),
+        (Title: "Notificaciones", Controller: "Notifications", Desc: "Mensajes para usuarios."),
+    };
+}
+
+<div class="py-4">
+    <h1 class="display-6 fw-semibold">ProductApp</h1>
+    <p class="lead text-muted">Caso práctico 2 · ASP.NET Core MVC en capas (Web · Business · Repository · DTO) sobre ProductDB.</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="alert alert-info">
+        Para usar el sistema, <a asp-area="Identity" asp-page="/Account/Login">inicie sesión</a>
+        o <a asp-area="Identity" asp-page="/Account/Register">regístrese</a>.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var m in modules)
+        {
+            <div class="col-sm-6 col-lg-4">
+                <a asp-controller="@m.Controller" asp-action="Index" class="card h-100 text-decoration-none module-card">
+                    <div class="card-body">
+                        <h5 class="card-title">@m.Title</h5>
+                        <p class="card-text text-muted mb-0">@m.Desc</p>
+                    </div>
+                </a>
+            </div>
+        }
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-sm-6 col-lg-4">
+                <a asp-controller="Users" asp-action="Index" class="card h-100 text-decoration-none module-card border-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Usuarios y Roles</h5>
+                        <p class="card-text text-muted mb-0">Solo administradores.</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}

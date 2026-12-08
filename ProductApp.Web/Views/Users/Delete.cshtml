@@ -1,0 +1,33 @@
+@model UserDto
+
+@{
+    ViewData["Title"] = "Eliminar usuario";
+}
+
+<h1 class="h3">Eliminar usuario</h1>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UserId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.UserId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Username)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Username)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsActive)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.IsActive)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastModified)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.LastModified)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RoleName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.RoleName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastModifiedBy)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.LastModifiedBy)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.UserId" class="d-flex gap-2">
+    <input type="hidden" asp-for="UserId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,29 @@
+@model InventoryDto
+
+@{
+    ViewData["Title"] = "Eliminar inventario";
+}
+
+<h1 class="h3">Eliminar inventario</h1>
+<div class="alert alert-warning">¿Está seguro de que desea eliminar este registro? Esta acción no se puede deshacer.</div>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.InventoryId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.InventoryId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UnitPrice)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.UnitPrice)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.UnitsInStock)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.UnitsInStock)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastUpdated)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.LastUpdated)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ProductName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ProductName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateAdded)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.DateAdded)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+</dl>
+<form asp-action="Delete" asp-route-id="@Model.InventoryId" class="d-flex gap-2">
+    <input type="hidden" asp-for="InventoryId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

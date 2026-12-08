@@ -1,0 +1,34 @@
+@model SupplierDto
+
+@{
+    ViewData["Title"] = "Detalle de proveedor";
+}
+
+<h1 class="h3">Detalle de proveedor</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SupplierId)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SupplierId)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SupplierName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.SupplierName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ContactName)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ContactName)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ContactTitle)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ContactTitle)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Phone)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Address)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.City)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.City)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Country)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Country)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastModified)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.LastModified)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+</dl>
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.SupplierId" class="btn btn-primary">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
+</div>
