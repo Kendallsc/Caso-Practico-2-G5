@@ -7,7 +7,7 @@
         (Title: "Proveedores", Controller: "Suppliers", Desc: "Empresas y contactos."),
         (Title: "Inventario", Controller: "Inventory", Desc: "Precios y unidades en stock."),
         (Title: "Componentes", Controller: "Components", Desc: "Componentes de la aplicación."),
-        (Title: "Tareas", Controller: "Tasks", Desc: "Pendientes, en progreso y completadas."),
+        (Title: "Background Tasks", Controller: "Tasks", Desc: "Creación automática de productos con Factory."),
         (Title: "Notificaciones", Controller: "Notifications", Desc: "Mensajes para usuarios."),
     };
 }
@@ -38,7 +38,7 @@ else
                 </a>
             </div>
         }
-        @if (User.IsInRole("Admin"))
+        @if (User.IsInRole("Administrator"))
         {
             <div class="col-sm-6 col-lg-4">
                 <a asp-controller="Users" asp-action="Index" class="card h-100 text-decoration-none module-card border-warning">

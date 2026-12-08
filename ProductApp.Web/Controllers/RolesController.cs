@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProductApp.Business.Exceptions;
 using ProductApp.Business.Interfaces;
 using ProductApp.DTO;
+using ProductApp.Web.Security;
 
 namespace ProductApp.Web.Controllers;
 
@@ -10,8 +11,8 @@ namespace ProductApp.Web.Controllers;
 /// CRUD de Roles. El controlador solo coordina: recibe/envía DTOs y delega
 /// toda la lógica a la capa Business (IRoleService). No conoce EF Core ni las entidades.
 /// </summary>
-// Solo usuarios con rol Admin (Identity) pueden administrar esta tabla
-[Authorize(Roles = "Admin")]
+// Solo usuarios con rol Administrator (Identity) pueden administrar esta tabla
+[Authorize(Roles = AppRoles.Administrator)]
 public class RolesController : Controller
 {
     private readonly IRoleService _roleService;

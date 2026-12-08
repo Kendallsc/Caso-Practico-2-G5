@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using ProductApp.Business.Exceptions;
 using ProductApp.Business.Interfaces;
 using ProductApp.DTO;
+using ProductApp.Web.Security;
 
 namespace ProductApp.Web.Controllers;
 
@@ -11,8 +12,8 @@ namespace ProductApp.Web.Controllers;
 /// CRUD de Usuarios. El controlador solo coordina: recibe/envía DTOs y delega
 /// toda la lógica a la capa Business (IUserService). No conoce EF Core ni las entidades.
 /// </summary>
-// Solo usuarios con rol Admin (Identity) pueden administrar esta tabla
-[Authorize(Roles = "Admin")]
+// Solo usuarios con rol Administrator (Identity) pueden administrar esta tabla
+[Authorize(Roles = AppRoles.Administrator)]
 public class UsersController : Controller
 {
     private readonly IUserService _userService;

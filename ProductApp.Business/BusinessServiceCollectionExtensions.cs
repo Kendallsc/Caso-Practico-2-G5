@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using ProductApp.Business.Factories;
 using ProductApp.Business.Interfaces;
 using ProductApp.Business.Services;
 
@@ -19,8 +20,12 @@ public static class BusinessServiceCollectionExtensions
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IRoleService, RoleService>();
         services.AddScoped<ISupplierService, SupplierService>();
-        services.AddScoped<ITaskItemService, TaskItemService>();
         services.AddScoped<IUserService, UserService>();
+
+        // ---- Caso Práctico 2 ----
+        services.AddScoped<IProductFactory, ProductFactory>();             // Persona 1
+        services.AddScoped<ITaskExecutionService, TaskExecutionService>(); // Persona 2
+        services.AddScoped<IBackgroundTaskService, BackgroundTaskService>(); // Persona 3
         return services;
     }
 }

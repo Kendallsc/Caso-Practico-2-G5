@@ -6,7 +6,7 @@
     {
         <li class="nav-item">
             <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Mi cuenta">
-                @User.Identity?.Name @(User.IsInRole("Admin") ? "(Admin)" : "")
+                @User.Identity?.Name @(User.IsInRole("Administrator") ? "(Administrator)" : User.IsInRole("Manager") ? "(Manager)" : "")
             </a>
         </li>
         <li class="nav-item">

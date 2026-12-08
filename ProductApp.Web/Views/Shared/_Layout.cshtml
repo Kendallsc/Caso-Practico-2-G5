@@ -33,11 +33,11 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Gestión</a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" asp-area="" asp-controller="Tasks" asp-action="Index">Tareas</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Tasks" asp-action="Index">Background Tasks</a></li>
                                     <li><a class="dropdown-item" asp-area="" asp-controller="Notifications" asp-action="Index">Notificaciones</a></li>
                                 </ul>
                             </li>
-                            @if (User.IsInRole("Admin"))
+                            @if (User.IsInRole("Administrator"))
                             {
                                 <li class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Administración</a>

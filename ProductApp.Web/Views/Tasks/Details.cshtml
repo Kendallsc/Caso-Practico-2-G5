@@ -1,30 +1,43 @@
-@model TaskItemDto
+@model BackgroundTaskDto
 
 @{
     ViewData["Title"] = "Detalle de tarea";
+    var p = Model.Payload;
 }
 
-<h1 class="h3">Detalle de tarea</h1>
+<h1 class="h3">Tarea #@Model.Id</h1>
 <hr />
 <dl class="row">
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.Status)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DueDate)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.DueDate)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastModified)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.LastModified)</dd>
-    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ModifiedBy)</dt>
-    <dd class="col-sm-9">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+    <dt class="col-sm-3">Tarea</dt><dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.Status</dd>
+    <dt class="col-sm-3">Creada por</dt><dd class="col-sm-9">@Model.CreatedBy</dd>
+    <dt class="col-sm-3">Creada</dt><dd class="col-sm-9">@Html.DisplayFor(m => m.CreatedAt)</dd>
+    <dt class="col-sm-3">Inicio / Fin</dt><dd class="col-sm-9">@Html.DisplayFor(m => m.StartedAt) - @Html.DisplayFor(m => m.CompletedAt)</dd>
+    @if (Model.ProductId != null)
+    {
+        <dt class="col-sm-3">Producto creado</dt>
+        <dd class="col-sm-9"><a asp-controller="Products" asp-action="Details" asp-route-id="@Model.ProductId">Producto #@Model.ProductId</a></dd>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <dt class="col-sm-3">Error</dt><dd class="col-sm-9 text-danger">@Model.ErrorMessage</dd>
+    }
 </dl>
-<div class="d-flex gap-2">
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
-    <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
-</div>
+
+<h2 class="h5">Parámetros guardados en la tarea</h2>
+@if (p == null)
+{
+    <div class="alert alert-warning">Esta tarea no tiene datos de producto.</div>
+}
+else
+{
+    <dl class="row">
+        <dt class="col-sm-3">Producto</dt><dd class="col-sm-9">@p.ProductName (calificación: @p.Rating)</dd>
+        <dt class="col-sm-3">Descripción</dt><dd class="col-sm-9">@p.Description</dd>
+        <dt class="col-sm-3">Categoría</dt><dd class="col-sm-9">@p.CategoryName</dd>
+        <dt class="col-sm-3">Proveedor</dt><dd class="col-sm-9">@p.SupplierName (@p.ContactName, @p.Phone, @p.City, @p.Country)</dd>
+        <dt class="col-sm-3">Inventario</dt><dd class="col-sm-9">Precio: @(p.UnitPrice?.ToString("N2")) | Stock: @p.UnitsInStock</dd>
+    </dl>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>

@@ -4,6 +4,7 @@ namespace ProductApp.Repository.Entities;
 /// <summary>
 /// Tabla dbo.Tasks. El scaffolding genera la clase como "Task", pero se renombró a
 /// TaskItem para evitar conflicto con System.Threading.Tasks.Task (usado en todo código async).
+/// En el Caso Práctico 2 esta tabla guarda las Background Tasks que crean productos.
 /// </summary>
 public partial class TaskItem
 {
@@ -13,6 +14,7 @@ public partial class TaskItem
 
     public string? Description { get; set; }
 
+    /// <summary>new | in progress | completed | error</summary>
     public string? Status { get; set; }
 
     public DateTime? DueDate { get; set; }
@@ -22,4 +24,20 @@ public partial class TaskItem
     public DateTime? LastModified { get; set; }
 
     public string? ModifiedBy { get; set; }
+
+    // ---- Columnas agregadas en el Caso Práctico 2 ----
+
+    /// <summary>JSON con los datos del producto (ProductTaskPayloadDto).</summary>
+    public string? Payload { get; set; }
+
+    /// <summary>Producto creado por la tarea (cuando termina en 'completed').</summary>
+    public int? ProductId { get; set; }
+
+    public string? ErrorMessage { get; set; }
+
+    public DateTime? StartedAt { get; set; }
+
+    public DateTime? CompletedAt { get; set; }
+
+    public string? CreatedBy { get; set; }
 }

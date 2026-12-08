@@ -21,6 +21,10 @@ public static class RepositoryServiceCollectionExtensions
         // Repositorio específico con Include() para productos
         services.AddScoped<IProductRepository, ProductRepository>();
 
+        // ---- Caso Práctico 2 ----
+        services.AddScoped<ITaskRepository, TaskRepository>(); // Persona 2: cola de tareas
+        services.AddScoped<IUnitOfWork, UnitOfWork>();         // Persona 1: transacciones del Factory
+
         return services;
     }
 }

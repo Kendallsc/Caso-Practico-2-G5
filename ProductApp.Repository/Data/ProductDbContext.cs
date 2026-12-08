@@ -145,6 +145,11 @@ public partial class ProductDbContext : DbContext
             entity.Property(e => e.CreatedAt).HasColumnType("datetime");
             entity.Property(e => e.LastModified).HasColumnType("datetime");
             entity.Property(e => e.ModifiedBy).HasMaxLength(255);
+            // Columnas agregadas en el Caso Práctico 2 (database/CP2_cambios.sql)
+            entity.Property(e => e.ErrorMessage).HasMaxLength(1000);
+            entity.Property(e => e.StartedAt).HasColumnType("datetime");
+            entity.Property(e => e.CompletedAt).HasColumnType("datetime");
+            entity.Property(e => e.CreatedBy).HasMaxLength(255);
         });
 
         modelBuilder.Entity<User>(entity =>

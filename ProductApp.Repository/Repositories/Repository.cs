@@ -30,6 +30,9 @@ public class Repository<T> : IRepository<T> where T : class
     public virtual async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate)
         => await DbSet.AnyAsync(predicate);
 
+    public virtual async Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate)
+        => await DbSet.FirstOrDefaultAsync(predicate);
+
     public virtual async Task AddAsync(T entity)
         => await DbSet.AddAsync(entity);
 

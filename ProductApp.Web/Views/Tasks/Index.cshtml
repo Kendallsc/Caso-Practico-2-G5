@@ -1,51 +1,54 @@
-@model IEnumerable<TaskItemDto>
+@model IEnumerable<BackgroundTaskDto>
 
 @{
-    ViewData["Title"] = "Tareas";
+    ViewData["Title"] = "Background Tasks";
+    // El botón solo se muestra a quien puede crear (el backend igual lo valida con [Authorize])
+    var canCreate = User.IsInRole("Administrator") || User.IsInRole("Manager");
 }
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 mb-0">Tareas</h1>
-    <div class="d-flex gap-2">
-        <input type="search" class="form-control table-filter" data-target="#tbl-tasks" placeholder="Buscar..." />
-        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nueva tarea</a>
+    <div>
+        <h1 class="h3 mb-0">Background Tasks</h1>
+        <small class="text-muted">Las tareas en estado <strong>new</strong> se procesan automáticamente cada 10 segundos, una a la vez y en orden de creación.</small>
     </div>
+    @if (canCreate)
+    {
+        <a asp-action="Create" class="btn btn-primary">+ Nueva tarea</a>
+    }
 </div>
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">No hay registros.</div>
-}
-else
-{
-    <div class="table-responsive">
-        <table id="tbl-tasks" class="table table-striped table-hover align-middle">
-            <thead class="table-dark">
-                <tr>
-                    <th>@Html.DisplayNameFor(model => model.Id)</th>
-                    <th>@Html.DisplayNameFor(model => model.Name)</th>
-                    <th>@Html.DisplayNameFor(model => model.Status)</th>
-                    <th>@Html.DisplayNameFor(model => model.DueDate)</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
-                    <tr>
-                        <td>@Html.DisplayFor(modelItem => item.Id)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Name)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Status)</td>
-                        <td>@Html.DisplayFor(modelItem => item.DueDate)</td>
-                        <td class="text-end text-nowrap">
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Ver</a>
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
-                        </td>
-                    </tr>
+<div id="refresh-status" class="small text-muted mb-2">Actualización automática cada 5 segundos.</div>
+
+<div id="task-table">
+    <partial name="_TaskTable" model="Model" />
+</div>
+
+@section Scripts {
+    <script>
+        // Refresco automático (consideración técnica 3.4): pide la tabla al servidor cada 5 s
+        // y la reemplaza, así se ven los cambios de estado sin recargar la página.
+        const statusLabel = document.getElementById("refresh-status");
+
+        async function refreshTasks() {
+            try {
+                const response = await fetch("@Url.Action("List")", { cache: "no-store" });
+
+                // Si la sesión venció, el servidor redirige al login: no se pinta esa página en la tabla
+                if (response.redirected || !response.ok) {
+                    throw new Error("Respuesta inesperada del servidor (" + response.status + ")");
                 }
-            </tbody>
-        </table>
-    </div>
-    <p class="text-muted small">Total: @Model.Count() registro(s)</p>
+
+                document.getElementById("task-table").innerHTML = await response.text();
+                statusLabel.className = "small text-muted mb-2";
+                statusLabel.textContent = "Última actualización: " + new Date().toLocaleTimeString();
+            } catch (error) {
+                // Manejo de errores en el frontend: se avisa, pero la página sigue funcionando
+                statusLabel.className = "small text-danger mb-2";
+                statusLabel.textContent = "No se pudo actualizar la lista. Se reintentará en 5 segundos.";
+                console.error(error);
+            }
+        }
+
+        setInterval(refreshTasks, 5000);
+    </script>
 }

@@ -18,6 +18,9 @@ public interface IRepository<T> where T : class
     /// <summary>¿Existe algún registro que cumpla la condición? (útil para validar duplicados).</summary>
     Task<bool> AnyAsync(Expression<Func<T, bool>> predicate);
 
+    /// <summary>Primer registro que cumpla la condición, o null (lo usa el Factory para "buscar o crear").</summary>
+    Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate);
+
     Task AddAsync(T entity);
 
     void Delete(T entity);

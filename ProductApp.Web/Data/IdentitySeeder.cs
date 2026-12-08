@@ -1,20 +1,22 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using ProductApp.Web.Security;
 
 namespace ProductApp.Web.Data;
 
 /// <summary>
-/// Datos iniciales de seguridad: roles "Admin" y "User" y un usuario administrador.
+/// Datos iniciales de seguridad: roles Administrator, Manager y User, y un usuario demo de cada uno.
 /// Se ejecuta al arrancar la app (ver Program.cs).
 /// </summary>
 public static class IdentitySeeder
 {
-    public const string AdminRole = "Admin";
-    public const string UserRole = "User";
-
-    // Credenciales del admin inicial (cámbielas si lo desea)
-    private const string AdminEmail = "admin@productdb.com";
-    private const string AdminPassword = "Admin123!";
+    // Usuarios para la demo (correo, contraseña, rol)
+    private static readonly (string Email, string Password, string Role)[] DemoUsers =
+    {
+        ("admin@productdb.com", "Admin123!", AppRoles.Administrator),
+        ("manager@productdb.com", "Manager123!", AppRoles.Manager),
+        ("user@productdb.com", "User123!", AppRoles.User)
+    };
 
     public static async Task SeedAsync(IServiceProvider services)
     {
@@ -32,26 +34,29 @@ public static class IdentitySeeder
         await db.Database.MigrateAsync(); // crea/actualiza las tablas [Identity].*
 
         var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        foreach (var role in new[] { AdminRole, UserRole })
+        foreach (var role in new[] { AppRoles.Administrator, AppRoles.Manager, AppRoles.User })
         {
             if (!await roleManager.RoleExistsAsync(role))
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
 
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-        var admin = await userManager.FindByEmailAsync(AdminEmail);
-        if (admin is null)
+        foreach (var (email, password, role) in DemoUsers)
         {
-            admin = new IdentityUser { UserName = AdminEmail, Email = AdminEmail, EmailConfirmed = true };
-            var result = await userManager.CreateAsync(admin, AdminPassword);
-            if (!result.Succeeded)
+            var user = await userManager.FindByEmailAsync(email);
+            if (user is null)
             {
-                logger.LogError("No se pudo crear el admin: {Errors}", string.Join(", ", result.Errors.Select(e => e.Description)));
-                return;
+                user = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
+                var result = await userManager.CreateAsync(user, password);
+                if (!result.Succeeded)
+                {
+                    logger.LogError("No se pudo crear {Email}: {Errors}", email, string.Join(", ", result.Errors.Select(e => e.Description)));
+                    continue;
+                }
             }
-        }
 
-        if (!await userManager.IsInRoleAsync(admin, AdminRole))
-            await userManager.AddToRoleAsync(admin, AdminRole);
+            if (!await userManager.IsInRoleAsync(user, role))
+                await userManager.AddToRoleAsync(user, role);
+        }
     }
 }

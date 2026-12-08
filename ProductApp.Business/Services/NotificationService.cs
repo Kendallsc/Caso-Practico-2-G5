@@ -17,6 +17,13 @@ public class NotificationService : CrudService<Notification, NotificationDto>, I
     {
     }
 
+    /// <summary>Caso 2: las notificaciones más recientes primero, para ver los errores de las tareas arriba.</summary>
+    public override async Task<IEnumerable<NotificationDto>> GetAllAsync()
+        => (await base.GetAllAsync())
+            .OrderByDescending(n => n.CreatedAt)
+            .ThenByDescending(n => n.Id)
+            .ToList();
+
     /// <summary>Entidad (EF) → DTO.</summary>
     protected override NotificationDto ToDto(Notification e) => new()
     {

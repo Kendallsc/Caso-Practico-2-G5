@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 using ProductApp.Business;
 using ProductApp.Repository;
+using ProductApp.Web.BackgroundServices;
 using ProductApp.Web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,12 +28,15 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
         options.Password.RequiredLength = 6;
         options.Lockout.MaxFailedAccessAttempts = 5;    // bloqueo tras 5 intentos fallidos
     })
-    .AddRoles<IdentityRole>()                           // habilita [Authorize(Roles = "Admin")]
+    .AddRoles<IdentityRole>()                           // habilita [Authorize(Roles = "...")]
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // ---------------------------------------------------------------- Capas de la solución
 builder.Services.AddRepositoryLayer(connectionString); // DbContext de ProductDB + repositorios
 builder.Services.AddBusinessLayer();                   // servicios de negocio
+
+// Caso Práctico 2: procesador de Background Tasks (corre cada 10 s mientras la app esté encendida)
+builder.Services.AddHostedService<TaskProcessorService>();
 
 // ---------------------------------------------------------------- MVC
 builder.Services.AddControllersWithViews(options =>
